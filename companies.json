@@ -1,0 +1,305 @@
+[
+  {
+    "company_name": "INFOSYS AUTOMATION SYSTEMS LIMITED",
+    "cin": "U30007MP1996PLC011376",
+    "last_updated": "2026-12-18",
+    "company_status": "Active",
+    "company_age": "30 years, 1 months & 20 days",
+    "authorized_capital": 500000,
+    "paid_up_capital": 238000,
+    "financials_filed_date": "2002-03-31",
+    "active_charges": 1,
+    "company_type": "Non-govt company",
+    "company_class": "Public",
+    "company_category": "Company limited by Shares",
+    "incorporation_date": "1996-10-31",
+    "roc": "RoC-Gwalior",
+    "registration_number": "011376",
+    "director_count": 0,
+    "directors": [],
+    "business_activity": "Manufacture of computer peripherals like magnetic disk/floppy/ winchester disk drives, magnetic tape /cassette/cartidge drives, punch tape readers, curve followers, graph plotters, serial/daisy wheel/line printers, data entry equipment with or without visual display, web camera (digital), magnetic or optical readers, machines for transcribing data onto data media in coded form, and so forth",
+    "registered_office_address": "18 Thaddaram Complex, Zone-im.p Nagar, Bhopal, Madhya Pradesh, India, 462011 .",
+    "postal_code": "462011",
+    "last_agm_date": "2002-09-30",
+    "last_balance_sheet_date": "2002-03-31",
+    "contact_number": null,
+    "email": "*****",
+    "website": null,
+    "gst_details": []
+  },
+  {
+    "company_name": "INFOSYS BPM LIMITED",
+    "cin": "U72200KA2002PLC030310",
+    "last_updated": "2026-11-24",
+    "company_status": "Active",
+    "company_age": "24 years, 8 months & 17 days",
+    "authorized_capital": 1233750000,
+    "paid_up_capital": 338280000,
+    "financials_filed_date": "2026-03-31",
+    "active_charges": 0,
+    "company_type": "Non-govt company",
+    "company_class": "Public",
+    "company_category": "Company limited by Shares",
+    "incorporation_date": "2002-04-03",
+    "roc": "RoC-Bangalore",
+    "registration_number": "030310",
+    "director_count": 5,
+    "directors": [
+      {
+        "din": "07516278",
+        "name": "ANANTHARAMAN RADHAKRISHNAN",
+        "designation": "Managing Director",
+        "appointment_date": "2016-05-17",
+        "profile_url": "https://www.falconebiz.com/director/07516278/ANANTHARAMAN-RADHAKRISHNAN"
+      },
+      {
+        "din": "07925783",
+        "name": "INDERPREET SAWHNEY",
+        "designation": "Director",
+        "appointment_date": "2018-10-13",
+        "profile_url": "https://www.falconebiz.com/director/07925783/INDERPREET-SAWHNEY"
+      },
+      {
+        "din": "08334262",
+        "name": "VASUDEVA MAIPADY KRISHNA",
+        "designation": "CFO",
+        "appointment_date": "2022-04-15",
+        "profile_url": "https://www.falconebiz.com/director/08334262/VASUDEVA-MAIPADY-KRISHNA"
+      },
+      {
+        "din": "10193181",
+        "name": "KARMESH GUL VASWANI",
+        "designation": "Director",
+        "appointment_date": "2024-07-16",
+        "profile_url": "https://www.falconebiz.com/director/10193181/KARMESH-GUL-VASWANI"
+      },
+      {
+        "din": "10588851",
+        "name": "ANUP KAPOOR",
+        "designation": "Whole-time director",
+        "appointment_date": "2024-04-16",
+        "profile_url": "https://www.falconebiz.com/director/10588851/ANUP-KAPOOR"
+      }
+    ],
+    "business_activity": "Software publishing, consultancy and supply [Software publishing includes production, supply and documentation of ready-made (non-customized) software, operating systems software, business & other applications software, computer games software for all platforms. Consultancy includes providing the best solution in the form of custom software after analyzing the user's needs and problems. Custom software also includes made-to-order software based on orders from specific users. Also, included are writing of software of any kind following directives of the users, software maintenance, web-page design].",
+    "registered_office_address": "Plot Nos.26/3.26/4, And 26/6,electronics City, Hosur Road, Bangalore, Bangalore, Karnataka, India, 561229 .",
+    "postal_code": "561229",
+    "last_agm_date": "2026-07-20",
+    "last_balance_sheet_date": "2026-03-31",
+    "contact_number": null,
+    "email": "*****retarybpm@infosys.com",
+    "website": null,
+    "gst_details": [
+      {
+        "gst_number": "24AACCP********",
+        "pan": "AACCP*****",
+        "state": "Gujarat",
+        "nature": null,
+        "registration_date": "2024-05-14"
+      },
+      {
+        "gst_number": "06AACCP********",
+        "pan": "AACCP*****",
+        "state": "Haryana",
+        "nature": "SEZ, EOU / STP / EHTP, Service Provision, Recipient of Goods or Services",
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "06AACCP********",
+        "pan": "AACCP*****",
+        "state": "Haryana",
+        "nature": "Export, Import, Supplier of Services, Recipient of Goods or Services",
+        "registration_date": "2017-07-06"
+      },
+      {
+        "gst_number": "29AACCP********",
+        "pan": "AACCP*****",
+        "state": "Karnataka",
+        "nature": "Service Provision, Recipient of Goods or Services, EOU / STP / EHTP",
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "29AACCP********",
+        "pan": "AACCP*****",
+        "state": "Karnataka",
+        "nature": "Recipient of Goods or Services",
+        "registration_date": "2017-07-06"
+      },
+      {
+        "gst_number": "29AACCP********",
+        "pan": "AACCP*****",
+        "state": "Karnataka",
+        "nature": "Export, Import, Supplier of Services, Recipient of Goods or Services",
+        "registration_date": "2017-07-19"
+      },
+      {
+        "gst_number": "32AACCP********",
+        "pan": "AACCP*****",
+        "state": "Kerala",
+        "nature": null,
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "27AACCP********",
+        "pan": "AACCP*****",
+        "state": "Maharashtra",
+        "nature": "Export, Import, Supplier of Services, Recipient of Goods or Services",
+        "registration_date": "2017-07-06"
+      },
+      {
+        "gst_number": "27AACCP********",
+        "pan": "AACCP*****",
+        "state": "Maharashtra",
+        "nature": null,
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "21AACCP********",
+        "pan": "AACCP*****",
+        "state": "Odisha",
+        "nature": null,
+        "registration_date": "2023-03-23"
+      },
+      {
+        "gst_number": "21AACCP********",
+        "pan": "AACCP*****",
+        "state": "Odisha",
+        "nature": null,
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "08AACCP********",
+        "pan": "AACCP*****",
+        "state": "Rajasthan",
+        "nature": "SEZ, EOU / STP / EHTP, Service Provision, Recipient of Goods or Services",
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "08AACCP********",
+        "pan": "AACCP*****",
+        "state": "Rajasthan",
+        "nature": null,
+        "registration_date": "2017-07-06"
+      },
+      {
+        "gst_number": "33AACCP********",
+        "pan": "AACCP*****",
+        "state": "Tamil Nadu",
+        "nature": "EOU / STP / EHTP, Service Provision, Recipient of Goods or Services, Bonded Warehouse",
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "33AACCP********",
+        "pan": "AACCP*****",
+        "state": "Tamil Nadu",
+        "nature": "Import, Supplier of Services, Export, Recipient of Goods or Services",
+        "registration_date": "2017-07-06"
+      },
+      {
+        "gst_number": "09AACCP********",
+        "pan": "AACCP*****",
+        "state": "Uttar Pradesh",
+        "nature": null,
+        "registration_date": "2023-04-11"
+      },
+      {
+        "gst_number": "36AACCP********",
+        "pan": "AACCP*****",
+        "state": "Telangana",
+        "nature": "Service Provision, Recipient of Goods or Services",
+        "registration_date": "2017-07-01"
+      },
+      {
+        "gst_number": "36AACCP********",
+        "pan": "AACCP*****",
+        "state": "Telangana",
+        "nature": "EOU / STP / EHTP, Import, Export, Supplier of Services, Recipient of Goods or Services",
+        "registration_date": "2018-01-30"
+      }
+    ]
+  },
+  {
+    "company_name": "INFOSYS COMPUTERS PRIVATE LIMITED",
+    "cin": "U74999DL1989PTC037382",
+    "last_updated": "2026-10-25",
+    "company_status": "Strike Off",
+    "company_age": "37 years, 4 months & 6 days",
+    "authorized_capital": 200000,
+    "paid_up_capital": 3000,
+    "financials_filed_date": null,
+    "active_charges": 0,
+    "company_type": "Non-govt company",
+    "company_class": "Private",
+    "company_category": "Company limited by Shares",
+    "incorporation_date": "1989-08-14",
+    "roc": "RoC-Delhi I",
+    "registration_number": "037382",
+    "director_count": 0,
+    "directors": [],
+    "business_activity": "Other business activities n.e.c.",
+    "registered_office_address": "A-66 Vikas Marg Guru Nanakpura Delhi, Delhi, India, 000000 .",
+    "postal_code": "000000",
+    "last_agm_date": null,
+    "last_balance_sheet_date": null,
+    "contact_number": null,
+    "email": "*****",
+    "website": null,
+    "gst_details": []
+  },
+  {
+    "company_name": "INFOSYS CONSULTANTS PRIVATE LIMITED",
+    "cin": "U99999MH1981PTC024733",
+    "last_updated": "2026-04-17",
+    "company_status": "Under Process of Striking Off",
+    "company_age": "45 years, 5 months & 18 days",
+    "authorized_capital": 500000,
+    "paid_up_capital": 0,
+    "financials_filed_date": null,
+    "active_charges": 0,
+    "company_type": "Non-govt company",
+    "company_class": "Private",
+    "company_category": "Company limited by Shares",
+    "incorporation_date": "1981-07-02",
+    "roc": "RoC-Pune",
+    "registration_number": "024733",
+    "director_count": 0,
+    "directors": [],
+    "business_activity": null,
+    "registered_office_address": "Flat 6, Padmabhan Apartments,1126/2, Shivaji Nagar Pune-16, Maharashtra, India, 000000 .",
+    "postal_code": "000000",
+    "last_agm_date": null,
+    "last_balance_sheet_date": null,
+    "contact_number": null,
+    "email": "*****",
+    "website": null,
+    "gst_details": []
+  },
+  {
+    "company_name": "INFOSYS CONSULTANTS PRIVATE LIMITED",
+    "cin": "U74140PN1981PTC024733",
+    "last_updated": "2026-04-27",
+    "company_status": "Strike Off",
+    "company_age": "45 years, 5 months & 18 days",
+    "authorized_capital": 500000,
+    "paid_up_capital": 0,
+    "financials_filed_date": null,
+    "active_charges": 0,
+    "company_type": "Non-govt company",
+    "company_class": "Private",
+    "company_category": "Company limited by Shares",
+    "incorporation_date": "1981-07-02",
+    "roc": "RoC-Mumbai I",
+    "registration_number": "024733",
+    "director_count": 0,
+    "directors": [],
+    "business_activity": "Business and management consultancy activities.[This class includes the provision of advice, guidance or operational assistance to businesses. These activities involve public relations other than by paid advertisements, welfare and charity affairs, politics, lobbying. Activities in connection with project management, planning, organisation, management information etc. Arbitration and conciliation between management and labour. Also included are the activities of management holding companies.(Computer activities are classified in division 72, Legal advice in class 7411, Accounting, book-keeping, auditing and tax consultancy in class 7412, Market research and public opinion polling in class 7413, Technical advisory activities in class 7421 and Advertising in class 7430)].",
+    "registered_office_address": "Flat 6, Padmabhan Apartments,1126/2, Shivaji Nagar Pune-16, Maharashtra, India, 000000 .",
+    "postal_code": "000000",
+    "last_agm_date": null,
+    "last_balance_sheet_date": null,
+    "contact_number": null,
+    "email": "*****",
+    "website": null,
+    "gst_details": []
+  }
+]
