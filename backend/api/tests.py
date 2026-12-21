@@ -120,6 +120,55 @@ class CompanyCheckApiTests(SimpleTestCase):
 
         self.assertEqual(verify.call_count, 2)
 
+    def test_live_llp_profile_keeps_llpin_and_uses_llp_url(self):
+        profile = {
+            "company_name": "ACME SERVICES LLP",
+            "llpin": "ADF-0001",
+            "incorporation_date": "2026-12-14",
+            "directors": [],
+            "gst_details": [],
+        }
+
+        result = services._live_profile(profile)
+
+        self.assertEqual(result["llpin"], "ADF-0001")
+        self.assertEqual(result["identifier"], "ADF-0001")
+        self.assertEqual(
+            result["profile_url"],
+            "https://www.falconebiz.com/LLP/ACME-SERVICES-LLP-ADF-0001",
+        )
+
+    @patch("api.services.fc._request")
+    @patch("api.services.fc.build_session")
+    def test_live_director_companies_parses_llp_links(self, build_session, request):
+        request.return_value = (
+            '<a href="https://www.falconebiz.com/LLP/'
+            'NIWASCARE-SERVICES-LLP-ADF-0439">NIWASCARE SERVICES LLP</a>'
+        )
+
+        cards = services._live_director_companies("12105608/MANJU")
+
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["identifier"], "ADF-0439")
+        self.assertEqual(cards[0]["llpin"], "ADF-0439")
+        self.assertIsNone(cards[0]["cin"])
+
+    @patch("api.services.sv.post_validation_request")
+    @patch("api.services.sv.build_payload", return_value={"dippNumber": "", "entityName": "Retry Startup"})
+    @patch("api.services.sv.create_session")
+    def test_failed_startup_validation_is_not_cached(self, create_session, build_payload, post):
+        post.side_effect = RuntimeError("service unavailable")
+        services._STARTUP_CACHE.clear()
+        try:
+            first = services.validate_startup("Retry Startup", "", "recognition")
+            second = services.validate_startup("Retry Startup", "", "recognition")
+        finally:
+            services._STARTUP_CACHE.clear()
+
+        self.assertFalse(first["ok"])
+        self.assertFalse(second["ok"])
+        self.assertEqual(post.call_count, 2)
+
     @override_settings(
         OPENROUTER_API_KEY="test-openrouter-key",
         OPENROUTER_MODEL="openrouter/free",

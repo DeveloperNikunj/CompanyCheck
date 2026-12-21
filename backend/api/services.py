@@ -39,6 +39,11 @@ import startup_recognition_validator as sv  # noqa: E402
 
 DATA_FILE = WORKSPACE_ROOT / "companies.json"
 FALCONE_BASE = "https://www.falconebiz.com"
+_CIN_RE = re.compile(r"[A-Z]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}")
+_LLPIN_RE = re.compile(r"[A-Z]{3}-\d{3,6}")
+_SLUG_IDENTIFIER_RE = re.compile(
+    rf"(?:^|-)({_CIN_RE.pattern}|{_LLPIN_RE.pattern})$"
+)
 
 PROFILE_CACHE = TTLCache(maxsize=150, ttl_seconds=900)
 VERIFY_CACHE = TTLCache(maxsize=150, ttl_seconds=1800)
@@ -77,10 +82,13 @@ def slug(value: object) -> str:
 for _company in LOCAL_COMPANIES:
     _name = norm(_company.get("company_name"))
     _cin = str(_company.get("cin") or "").strip().upper()
+    _llpin = str(_company.get("llpin") or "").strip().upper()
     if _name:
         LOCAL_BY_NAME[_name].append(_company)
     if _cin:
         LOCAL_BY_CIN[_cin] = _company
+    if _llpin:
+        LOCAL_BY_CIN[_llpin] = _company
     for _director in _company.get("directors") or []:
         if not isinstance(_director, dict):
             continue
@@ -92,7 +100,9 @@ for _company in LOCAL_COMPANIES:
 
 
 def _local_path(company: dict) -> str:
-    return f"company/{slug(company.get('company_name'))}-{str(company.get('cin') or '').upper()}"
+    identifier = str(company.get("cin") or company.get("llpin") or "").strip().upper()
+    segment = "LLP" if _LLPIN_RE.fullmatch(identifier) else "company"
+    return f"{segment}/{slug(company.get('company_name'))}-{identifier}"
 
 
 def _safe_website(url: object) -> str | None:
@@ -125,12 +135,15 @@ def _local_profile(company: dict) -> dict:
 def _live_profile(profile: dict) -> dict:
     """Normalise the 26-field profile returned by falconebiz_client."""
     data = {key: profile.get(key) for key in fc.PROFILE_FIELDS}
+    if profile.get("llpin"):
+        data["llpin"] = profile.get("llpin")
     identifier = str(profile.get("cin") or profile.get("llpin") or "").strip()
     data["identifier"] = identifier or None
     data["source"] = "live"
     name = data.get("company_name") or identifier
+    segment = "LLP" if profile.get("llpin") else "company"
     data["profile_url"] = safe_external_url(
-        f"{FALCONE_BASE}/company/{slug(name)}-{identifier}" if identifier else ""
+        f"{FALCONE_BASE}/{segment}/{slug(name)}-{identifier}" if identifier else ""
     )
     directors = []
     for person in data.get("directors") or []:
@@ -156,6 +169,7 @@ def _company_card(company: dict, director: dict | None = None, source: str = "lo
         "company_name": company.get("company_name"),
         "identifier": company.get("cin") or company.get("llpin"),
         "cin": company.get("cin"),
+        "llpin": company.get("llpin"),
         "company_status": company.get("company_status"),
         "company_age": company.get("company_age"),
         "incorporation_date": company.get("incorporation_date"),
@@ -210,15 +224,15 @@ def suggest_companies(query: str, live: bool = True) -> dict:
 
     for company in LOCAL_COMPANIES:
         name = norm(company.get("company_name"))
-        cin = str(company.get("cin") or "")
-        if needle in name or needle in cin.upper():
+        identifier = str(company.get("cin") or company.get("llpin") or "").strip()
+        if needle in name or needle in identifier.upper():
             item = {
-                "value": cin,
+                "value": identifier,
                 "label": company.get("company_name"),
                 "path": _local_path(company),
                 "source": "local",
             }
-            merged[cin or name] = item
+            merged[identifier.upper() or name] = item
 
     live_error = None
     if live and len(query) >= 4:
@@ -357,10 +371,13 @@ def _live_director_companies(path: str) -> list[dict]:
         href = safe_external_url(anchor.get("href"))
         if not href:
             continue
-        match = re.search(r"/(?:company|LLP)/([^/?#]+)/?$", href)
+        match = re.search(r"/(?:company|LLP)/([^/?#]+)/?$", href, re.IGNORECASE)
         if not match:
             continue
-        identifier = match.group(1).rsplit("-", 1)[-1].upper()
+        identifier_match = _SLUG_IDENTIFIER_RE.search(match.group(1).upper())
+        if not identifier_match:
+            continue
+        identifier = identifier_match.group(1)
         if not is_company_identifier(identifier):
             continue
         label = " ".join(anchor.get_text(" ", strip=True).split())
@@ -369,7 +386,8 @@ def _live_director_companies(path: str) -> list[dict]:
         card = {
             "company_name": label,
             "identifier": identifier,
-            "cin": identifier if re.fullmatch(r"[A-Z]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}", identifier) else None,
+            "cin": identifier if _CIN_RE.fullmatch(identifier) else None,
+            "llpin": identifier if _LLPIN_RE.fullmatch(identifier) else None,
             "company_status": None,
             "company_age": None,
             "incorporation_date": None,
@@ -500,7 +518,8 @@ def validate_startup(
             "query": query,
             "source": "startupindia.gov.in",
         }
-    _STARTUP_CACHE.set(key, result)
+    if result.get("ok"):
+        _STARTUP_CACHE.set(key, result)
     return result
 
 

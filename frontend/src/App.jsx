@@ -137,6 +137,7 @@ function App() {
   useEffect(() => {
     if (query.trim().length < 2 || !['company', 'director'].includes(mode)) {
       setSuggestions([])
+      setSuggesting(false)
       return undefined
     }
     const controller = new AbortController()
@@ -404,8 +405,15 @@ function App() {
 }
 
 function SourcePill({ source }) {
-  const isLive = String(source || '').includes('live')
-  return <span className={`source-pill ${isLive ? 'source-live' : 'source-local'}`}><span />{isLive ? 'Live + local' : source === 'none' ? 'Unavailable' : 'Local dataset'}</span>
+  const value = String(source || '')
+  const isLive = ['live', 'live+local', 'startupindia.gov.in'].includes(value)
+  const label = {
+    live: 'Live data',
+    'live+local': 'Live + local',
+    'startupindia.gov.in': 'Startup India',
+    none: 'Unavailable',
+  }[value] || 'Local dataset'
+  return <span className={`source-pill ${isLive ? 'source-live' : 'source-local'}`}><span />{label}</span>
 }
 
 function SectionTitle({ eyebrow, title, action }) {
@@ -416,11 +424,12 @@ function CompanyResult({ data, onDirector }) {
   const [certificateChecks, setCertificateChecks] = useState(null)
   const [certificateCheckError, setCertificateCheckError] = useState('')
   const companyName = data.company_name || data.query
+  const directorTotal = data.directors?.length || data.director_count
   const metrics = [
     { label: 'Company status', value: data.company_status || 'Not listed', icon: ShieldCheck, positive: /active/i.test(data.company_status || '') },
     { label: 'Incorporated', value: data.incorporation_date || 'Not listed', icon: Clock3 },
     { label: 'Company age', value: data.company_age || 'Not listed', icon: ArrowDownRight },
-    { label: 'Directors', value: data.directors?.length ?? data.director_count ?? 'Not listed', icon: Users },
+    { label: 'Directors', value: directorTotal ?? 'Not listed', icon: Users },
   ]
   const fields = [
     ['Legal entity type', data.company_type],
