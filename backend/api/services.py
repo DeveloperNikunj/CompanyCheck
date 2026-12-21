@@ -132,6 +132,12 @@ def _local_profile(company: dict) -> dict:
     return data
 
 
+def _error_label(exc: Exception) -> str:
+    """Short, non-sensitive error label; includes HTTP status when available."""
+    status = getattr(exc, "status", None)
+    return f"{type(exc).__name__}:{status}" if status else type(exc).__name__
+
+
 def _live_profile(profile: dict) -> dict:
     """Normalise the 26-field profile returned by falconebiz_client."""
     data = {key: profile.get(key) for key in fc.PROFILE_FIELDS}
@@ -251,7 +257,7 @@ def suggest_companies(query: str, live: bool = True) -> dict:
                     "source": "live",
                 }
         except Exception as exc:  # network / WAF / parse - fall back silently
-            live_error = type(exc).__name__
+            live_error = _error_label(exc)
             logger.info("Live company suggestions failed: %s", live_error)
 
     items = list(merged.values())[:10]
@@ -285,7 +291,7 @@ def get_company(query: str, live: bool = True) -> dict:
             if isinstance(profile, dict):
                 result = _live_profile(profile)
         except Exception as exc:
-            live_error = type(exc).__name__
+            live_error = _error_label(exc)
             logger.info("Live company profile failed: %s", live_error)
 
     if result is None and local is not None:
@@ -297,6 +303,7 @@ def get_company(query: str, live: bool = True) -> dict:
             "error": "No company matched that name or CIN. Try a different search term.",
             "query": query,
             "source": "none",
+            "live_error": live_error,
         }
 
     result["found"] = True
@@ -346,7 +353,7 @@ def suggest_directors(query: str, live: bool = True) -> dict:
                     "source": "live",
                 }
         except Exception as exc:
-            live_error = type(exc).__name__
+            live_error = _error_label(exc)
             logger.info("Live director suggestions failed: %s", live_error)
 
     items = list(merged.values())[:10]
@@ -445,7 +452,7 @@ def get_director_companies(
                     person_name = person_name or item["name"]
                     break
         except Exception as exc:
-            live_error = type(exc).__name__
+            live_error = _error_label(exc)
 
     if live and live_path and safe_director_path(live_path):
         try:
@@ -458,7 +465,7 @@ def get_director_companies(
                 else:
                     cards[identifier] = card
         except Exception as exc:
-            live_error = type(exc).__name__
+            live_error = _error_label(exc)
             logger.info("Live director companies failed: %s", live_error)
 
     result = {
