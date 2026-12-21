@@ -185,7 +185,7 @@ function App() {
       const data = await request(`/company?q=${encodeURIComponent(term)}`)
       setResult(data)
       setResultMode('company')
-      if (!data.found) setError(data.error || 'No company matched this search.')
+      if (!data.found) setError(data.live_error ? `No local match, and the live lookup failed (${data.live_error}). Try again shortly.` : (data.error || 'No company matched this search.'))
     } catch (reason) {
       setError(reason.message)
     } finally {
@@ -213,7 +213,7 @@ function App() {
       const data = await request(`/director/companies?${params.toString()}`)
       setResult(data)
       setResultMode('director')
-      if (!data.found) setError('No linked companies were found. Try the full legal name or DIN.')
+      if (!data.found) setError(data.live_error ? `No linked companies were found locally, and the live lookup failed (${data.live_error}). Try again shortly.` : 'No linked companies were found. Try the full legal name or DIN.')
     } catch (reason) {
       setError(reason.message)
     } finally {

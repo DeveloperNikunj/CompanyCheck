@@ -298,9 +298,15 @@ def get_company(query: str, live: bool = True) -> dict:
         result = _local_profile(local)
 
     if result is None:
+        error = "No company matched that name or CIN. Try a different search term."
+        if live_error:
+            error = (
+                f"No local record matched, and the live lookup failed "
+                f"({live_error}). Try again shortly."
+            )
         return {
             "found": False,
-            "error": "No company matched that name or CIN. Try a different search term.",
+            "error": error,
             "query": query,
             "source": "none",
             "live_error": live_error,
@@ -309,7 +315,8 @@ def get_company(query: str, live: bool = True) -> dict:
     result["found"] = True
     result["query"] = query
     result["live_error"] = live_error
-    PROFILE_CACHE.set(key, result)
+    if not live_error:
+        PROFILE_CACHE.set(key, result)
     return result
 
 
@@ -478,7 +485,8 @@ def get_director_companies(
                   else ("live" if any(c["source"] == "live" for c in cards.values()) else "local"),
         "live_error": live_error,
     }
-    VERIFY_CACHE.set(key, result)
+    if not live_error:
+        VERIFY_CACHE.set(key, result)
     return result
 
 

@@ -211,3 +211,62 @@ class CompanyCheckApiTests(SimpleTestCase):
         self.assertEqual(request.kwargs["headers"]["Authorization"], "Bearer test-openrouter-key")
         self.assertEqual(request.kwargs["json"]["model"], "openrouter/free")
         self.assertEqual(request.kwargs["json"]["plugins"], [{"id": "web", "max_results": 5}])
+
+    @patch("api.services.fc.build_session")
+    @patch("api.services.fc.fetch_company_profile")
+    def test_failed_live_company_lookup_is_not_cached_and_reports_error(self, fetch_profile, build_session):
+        fetch_profile.side_effect = services.fc.HttpError(403, "https://www.falconebiz.com/company/x")
+        services.PROFILE_CACHE.clear()
+        try:
+            first = services.get_company("Unknown Example Pvt Ltd")
+            second = services.get_company("Unknown Example Pvt Ltd")
+        finally:
+            services.PROFILE_CACHE.clear()
+
+        self.assertEqual(fetch_profile.call_count, 2)
+        self.assertFalse(first["found"])
+        self.assertEqual(first["live_error"], "HttpError:403")
+        self.assertIn("live lookup failed", first["error"])
+        self.assertEqual(second["live_error"], "HttpError:403")
+
+    @patch("api.services.fc.build_session")
+    @patch("api.services.fc.fetch_company_profile")
+    def test_local_company_fallback_is_not_cached_when_live_lookup_fails(self, fetch_profile, build_session):
+        fetch_profile.side_effect = services.fc.HttpError(403, "https://www.falconebiz.com/company/x")
+        services.PROFILE_CACHE.clear()
+        try:
+            first = services.get_company("INFOSYS BPM LIMITED")
+            second = services.get_company("INFOSYS BPM LIMITED")
+        finally:
+            services.PROFILE_CACHE.clear()
+
+        self.assertEqual(fetch_profile.call_count, 2)
+        self.assertTrue(first["found"])
+        self.assertEqual(first["source"], "local")
+        self.assertEqual(first["live_error"], "HttpError:403")
+        self.assertTrue(second["found"])
+
+    @patch("api.services._live_director_companies")
+    def test_failed_live_director_lookup_is_not_cached(self, live_companies):
+        live_companies.side_effect = services.fc.HttpError(403, "https://www.falconebiz.com/director/x")
+        services.VERIFY_CACHE.clear()
+        try:
+            first = services.get_director_companies(name="MANJU", din="12105608")
+            second = services.get_director_companies(name="MANJU", din="12105608")
+        finally:
+            services.VERIFY_CACHE.clear()
+
+        self.assertEqual(live_companies.call_count, 2)
+        self.assertFalse(first["found"])
+        self.assertEqual(first["live_error"], "HttpError:403")
+        self.assertEqual(second["live_error"], "HttpError:403")
+
+    def test_falconebiz_proxy_is_configurable_from_environment(self):
+        with patch.dict("os.environ", {"FALCONEBIZ_PROXY_URL": "http://proxy.example:8080"}):
+            session = services.fc.build_session()
+        self.assertEqual(session.proxies.get("https"), "http://proxy.example:8080")
+        self.assertEqual(session.proxies.get("http"), "http://proxy.example:8080")
+
+        with patch.dict("os.environ", {"FALCONEBIZ_PROXY_URL": "file:///etc/passwd"}):
+            session = services.fc.build_session()
+        self.assertNotIn("https", session.proxies)

@@ -250,9 +250,16 @@ class ConfigurationError(FalconEbizError):
 # 3. HTTP HELPERS
 # ===========================================================================
 def build_session() -> requests.Session:
-    """Create a session that looks like the browser's AJAX requests."""
+    """Create a session that looks like the browser's AJAX requests.
+
+    Set ``FALCONEBIZ_PROXY_URL`` (http/https) when the host's egress IP is
+    blocked by the upstream site's WAF and requests must go through a proxy.
+    """
     session = requests.Session()
     session.headers.update(BROWSER_HEADERS)
+    proxy = os.environ.get("FALCONEBIZ_PROXY_URL", "").strip()
+    if proxy and urlparse(proxy).scheme in ("http", "https"):
+        session.proxies.update({"http": proxy, "https": proxy})
     return session
 
 

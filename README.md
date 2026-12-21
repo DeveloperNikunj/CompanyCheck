@@ -82,6 +82,10 @@ DJANGO_CSRF_TRUSTED_ORIGINS=https://*.onrender.com
 
 Render's free web services may sleep when idle and have limited CPU/RAM. The app has no persistent database; in-memory caches and rate-limit counters reset when the service restarts or redeploys. The compiled frontend is rebuilt on every deploy, so it does not depend on a persistent disk.
 
+### Live lookups from cloud hosts
+
+Searches for companies outside the bundled `companies.json` call falconebiz.com. That site's WAF may answer profile-page requests from cloud/datacenter IPs (including Render) with HTTP 403. When that happens, the API reports `live_error` (for example `"HttpError:403"`), local records still work, and failures are not cached. To restore live lookups from such a host, set `FALCONEBIZ_PROXY_URL` to an HTTP(S) proxy that falconebiz accepts, or run the service from a network it allows. `companies.json` can also be extended with additional local records.
+
 ## Configuration and security
 
 Copy `.env.example` to `.env`, create a key at [OpenRouter Keys](https://openrouter.ai/keys), and set `OPENROUTER_API_KEY` in the root `.env`. The default `OPENROUTER_MODEL=openrouter/free` automatically routes inference to an available free model. The key stays server-side and is never included in browser code or API responses. Do not commit `.env`. AI verification is unavailable unless an OpenRouter key is configured; company search and the other utilities do not require one.
